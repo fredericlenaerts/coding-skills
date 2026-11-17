@@ -1,5 +1,5 @@
 ---
-name: review-comment-verifier
+name: review-comments-verifier
 description: Checks one pull request review comment against the code, for the review-comments skill. Give it the comment text and the file and line it points at. It returns a verdict with path:line evidence. It is read-only. It never edits files, replies or resolves threads.
 tools: Read, Grep, Glob, Bash
 model: sonnet
