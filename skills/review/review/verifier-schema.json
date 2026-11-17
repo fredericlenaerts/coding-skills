@@ -1,0 +1,25 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["verdict", "introduced_by_pr", "impact", "evidence"],
+	"properties": {
+		"verdict": {
+			"type": "string",
+			"enum": ["real", "not_real", "uncertain"],
+			"description": "real: the defect exists in the code at the pull request head. not_real: the claim is wrong, the case is handled, the path is unreachable, or nothing is exposed. uncertain: the code cannot decide it."
+		},
+		"introduced_by_pr": {
+			"type": "boolean",
+			"description": "true when this pull request introduces the defect or makes it worse; false when the same behavior already exists at the base of the comparison range."
+		},
+		"impact": {
+			"type": "string",
+			"enum": ["important", "minor", "none"],
+			"description": "important: worth blocking the merge. minor: real but low impact. none: no practical impact, not real, or not caused by this pull request."
+		},
+		"evidence": {
+			"type": "string",
+			"description": "At most three sentences with the decisive file:line facts, including what the base of the comparison range does."
+		}
+	}
+}

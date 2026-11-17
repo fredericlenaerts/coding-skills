@@ -1,0 +1,22 @@
+{
+	"description": "The reviewers of a review. tier strong runs on sonnet at high effort. tier fast runs on haiku at xhigh effort. A reviewer with a gate runs only when a changed reviewable file matches the gate in gates.json. A reviewer with no lens is the general reviewer.",
+	"reviewers": [
+		{ "name": "general-strong", "tier": "strong" },
+		{ "name": "general-fast", "tier": "fast" },
+		{ "name": "security-strong", "tier": "strong", "lens": "lenses/security.md", "gate": "security" },
+		{ "name": "security-fast", "tier": "fast", "lens": "lenses/security.md" },
+		{ "name": "silent-failures-fast", "tier": "fast", "lens": "lenses/silent-failures.md" },
+		{ "name": "types-contracts-fast", "tier": "fast", "lens": "lenses/types-contracts.md" },
+		{ "name": "tests-fast", "tier": "fast", "lens": "lenses/tests.md" },
+		{ "name": "infrastructure-fast", "tier": "fast", "lens": "lenses/infrastructure.md", "gate": "infrastructure" },
+		{ "name": "build-pipeline-fast", "tier": "fast", "lens": "lenses/build-pipeline.md", "gate": "build-pipeline" },
+		{ "name": "accessibility-fast", "tier": "fast", "lens": "lenses/accessibility.md", "gate": "accessibility" },
+		{ "name": "performance-fast", "tier": "fast", "lens": "lenses/performance.md", "gate": "performance" }
+	],
+	"tiers": {
+		"strong": { "model": "sonnet", "effort": "high" },
+		"fast": { "model": "haiku", "effort": "xhigh" }
+	},
+	"verifier": { "model": "sonnet", "effort": "high", "max_groups": 12, "group_line_distance": 5 },
+	"quick": ["general-strong", "tests-fast"]
+}

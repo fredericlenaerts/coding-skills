@@ -1,0 +1,36 @@
+{
+	"description": "Path gates. Patterns are JavaScript regular expressions on the repository path.",
+	"gates": {
+		"security": [
+			"^\\.github/",
+			"(^|/)(AGENTS|CLAUDE)\\.md$",
+			"(^|/)[^/]*\\.tf(vars)?$",
+			"(^|/)(k8s|helm|terraform)/",
+			"auth",
+			"access",
+			"permission",
+			"role",
+			"session",
+			"consent",
+			"middleware",
+			"secret",
+			"(^|/)api/"
+		],
+		"infrastructure": [
+			"(^|/)(terraform|helm|k8s)/",
+			"(^|/)[^/]*\\.tf(vars)?$",
+			"(^|/)Chart\\.yaml$",
+			"(^|/)values[^/]*\\.ya?ml$"
+		],
+		"build-pipeline": [
+			"^\\.github/",
+			"(^|/)turbo\\.json$",
+			"(^|/)Dockerfile",
+			"(^|/)package\\.json$",
+			"(^|/)\\.env",
+			"(^|/)(next|metro|babel|vite|webpack|tsup|rollup)\\.config\\."
+		],
+		"accessibility": ["\\.(tsx|jsx|vue|svelte|html)$"],
+		"performance": ["\\.(tsx|jsx|vue|svelte|ts|js|mjs)$"]
+	}
+}
