@@ -1,0 +1,11 @@
+{
+  "name": "claude-skills",
+  "owner": { "name": "fredericlenaerts" },
+  "plugins": [
+    {
+      "name": "claude-skills",
+      "source": "./",
+      "description": "Personal Claude Code skills and the subagents they use."
+    }
+  ]
+}
