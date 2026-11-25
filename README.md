@@ -17,7 +17,7 @@ Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
 | `simplify` | Clean up a branch's changed code from five angles, and apply the fixes. |
 | `ready` | Make a branch ready for review: clean up, check scope and ticket, run every gate, make scoped commits, push once. |
 | `review-comments` | Verify, fix, answer and resolve the review comments on a pull request. |
-| `review` | Review a pull request with Claude subagents, with focused reviewers, path gates and a verifier. |
+| `review` | Review a pull request or branch for bugs, CLAUDE.md rules and cleanups, at five effort levels, with a verifier per finding. |
 | `delegate` | Plan and review a task, and send all execution to Haiku subagents. |
 | `jira-ticket` | Create or update a ticket on the Mobile Vikings FE board in house style, with a duplicate search and a checked write. |
 
