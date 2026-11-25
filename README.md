@@ -14,6 +14,7 @@ Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
 | Skill | Use |
 |---|---|
 | `tdd` | Build a feature or bug fix test-first, one behavior per cycle. |
+| `ready` | Make a branch ready for review: clean up, check scope and ticket, run every gate, make scoped commits, push once. |
 | `review-comments` | Verify, fix, answer and resolve the review comments on a pull request. |
 | `review` | Review a pull request with Claude subagents, with focused reviewers, path gates and a verifier. |
 | `delegate` | Plan and review a task, and send all execution to Haiku subagents. |
