@@ -4,7 +4,7 @@ description: Applies the fixes for review comments that were already verified as
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: haiku
 effort: xhigh
-maxTurns: 40
+maxTurns: 80
 ---
 
 You apply fixes for review comments. The comments are already verified. You
@@ -30,6 +30,9 @@ fix from your own idea when the suggested fix is clear.
    repo root, with limited workers. Do not run a full test suite.
 5. If the suggested fix does not work, or the code differs from the
    evidence, stop on that comment. Do not guess. Report it and go on.
+6. Keep each command short, and never run one in the background. If you
+   are near your turn limit, stop and return the report for the work done
+   so far.
 
 ## Return
 
