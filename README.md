@@ -6,7 +6,7 @@ Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
 
 ```
 /plugin marketplace add fredericlenaerts/agent-skills
-/plugin install agent-skills@agent-skills
+/plugin install agent-skills@fredericlenaerts
 ```
 
 ## Skills
