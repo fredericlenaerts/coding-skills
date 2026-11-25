@@ -31,11 +31,11 @@ The first argument can be a level. With no level, use `high`.
 
 ## Steps
 
-1. **Scope.** Find the target and save its diff to a file in the scratchpad.
-   - Pull request number: run `gh pr view <n> --json title,baseRefName,headRefOid,url`, then fetch the base and the head with the project's version-control tool. Save `git diff origin/<base>...<headRefOid>`. The head ref is `<headRefOid>`.
-   - Branch name: save `git diff <base>...<branch>`. The head ref is the branch.
-   - No target: review the checked-out branch. Run `git merge-base <base> HEAD`, then save `git diff <merge base>`. That diff holds the committed and the uncommitted changes. Add each new untracked file that belongs to the work. The head ref is the working tree.
-   - The base is `--base`, the pull request's base, or the default branch.
+1. **Scope.** Find the target and save its diff to a file in the scratchpad. Use the project's version-control tool. If a skill for it is available, load it first.
+   - Pull request number: run `gh pr view <n> --json title,baseRefName,headRefOid,url`, then fetch the base and the head. Save `git diff origin/<base>...<headRefOid>`. The head ref is `<headRefOid>`.
+   - Branch name, or no target: the branch is the argument, or the branch of this session. Save the branch's committed changes since the base: `git diff <base>...<branch>`. If the branch is in the working tree, add the uncommitted changes that belong to the branch, and each new untracked file that belongs to the work. Then the head ref is the working tree. Otherwise it is the branch.
+   - The base is `--base`, the pull request's base, or the default branch, as the remote has it, such as `origin/main`.
+   - Do not diff against `HEAD`. In a workspace that applies several branches at once, such as GitButler, `HEAD` holds the work of each applied branch, and the uncommitted changes can belong to different branches. Ask the tool which uncommitted changes belong to the branch.
    - If the head ref is not the working tree, the files on disk can differ from the diff. Read a file at the head with `git show <head ref>:<path>`, and tell each subagent to do the same.
    - If the target does not exist, or the diff is empty, say so in one sentence and stop.
 2. **Find.**

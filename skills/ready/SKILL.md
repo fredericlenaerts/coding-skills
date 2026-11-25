@@ -20,7 +20,7 @@ Make the current branch ready for review. Arguments: $ARGUMENTS
 
 1. **Collect.** Find the base branch: the argument, the pull request's base, or the default branch. Update from it with the project's version-control tool. Find the ticket from the branch name, the commits or the pull request. If you can read the ticket, read its goal. Read the project's contributor guide (`AGENTS.md` or `CLAUDE.md`). Write down the exact gate commands, where to run them, the commit convention and the place for docs.
 2. **Simplify.** Run the `claude-skills:simplify` skill with the base branch. It also removes the comments that add nothing. Read the diff that it made.
-3. **Check.** Start one `claude-skills:ready-checker` subagent. Give it the base branch, the ticket's goal and the ticket text, and say whether the branch fixes a bug. Do not give it your own view of the change. It returns leftovers, changes outside the scope, gaps against the ticket and the regression-test state.
+3. **Check.** Save the branch's diff to a file in the scratchpad, as the Scope step of the `claude-skills:simplify` skill says. Start one `claude-skills:ready-checker` subagent. Give it the diff file path, the base branch, the branch, the ticket's goal and the ticket text, and say whether the branch fixes a bug. Do not give it your own view of the change. It returns leftovers, changes outside the scope, gaps against the ticket and the regression-test state.
 4. **Apply.** Read the evidence for each item, then act:
    - Remove each leftover. Delete probe and repro branches only when the user made them for this work and agrees.
    - Revert each unrelated change. A small cleanup of code that the branch touches can stay, in its own commit. Ask about each unsure item.
