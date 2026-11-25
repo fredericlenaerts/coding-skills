@@ -1,9 +1,9 @@
 {
-  "name": "claude-skills",
+  "name": "agent-skills",
   "owner": { "name": "fredericlenaerts" },
   "plugins": [
     {
-      "name": "claude-skills",
+      "name": "agent-skills",
       "source": "./",
       "description": "Personal Claude Code skills and the subagents they use."
     }

@@ -1,12 +1,12 @@
-# claude-skills
+# agent-skills
 
 Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
 
 ## Install
 
 ```
-/plugin marketplace add fredericlenaerts/claude-skills
-/plugin install claude-skills@claude-skills
+/plugin marketplace add fredericlenaerts/agent-skills
+/plugin install agent-skills@agent-skills
 ```
 
 ## Skills
@@ -22,7 +22,7 @@ Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
 | `jira-ticket` | Create or update a ticket on the Mobile Vikings FE board in house style, with a duplicate search and a checked write. |
 
 Each skill starts its own subagents from `agents/`. A plugin agent is named
-`claude-skills:<name>`.
+`agent-skills:<name>`.
 
 ## Limits
 

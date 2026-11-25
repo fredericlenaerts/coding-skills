@@ -7,8 +7,8 @@ Ticket: $ARGUMENTS
 
 Two agents do the Jira work:
 
-- `claude-skills:jira-ticket-brief` reads Jira, Confluence and Sentry, searches for duplicates and drafts the text. It is read-only.
-- `claude-skills:jira-ticket-apply` writes payloads that the user approved, checks them, reads them back and posts the estimation card comment.
+- `agent-skills:jira-ticket-brief` reads Jira, Confluence and Sentry, searches for duplicates and drafts the text. It is read-only.
+- `agent-skills:jira-ticket-apply` writes payloads that the user approved, checks them, reads them back and posts the estimation card comment.
 
 The agents hold the house rules, the field ids and the layout. Do not repeat them in a prompt. A plugin hook blocks any create, edit or link that breaks the rules that need no judgment, also from the main thread. When it blocks, fix the payload and send it again. If the user wants the exception, they make the change by hand in Jira.
 
