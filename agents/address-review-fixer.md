@@ -1,6 +1,6 @@
 ---
-name: review-comments-fixer
-description: Applies the fixes for review comments that were already verified as valid, for the review-comments skill. Give it the comments in order, each with its text, the file and line, the verifier's evidence and the suggested fix. It edits files, runs only the checks for the code it touched, and returns the files changed per comment. It never touches version control, replies or resolves threads.
+name: address-review-fixer
+description: Applies the fixes for review comments that were already verified as valid, for the address-review skill. Give it the comments in order, each with its text, the file and line, the verifier's evidence and the suggested fix. It edits files, runs only the checks for the code it touched, and returns the files changed per comment. It never touches version control, replies or resolves threads.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: haiku
 effort: xhigh

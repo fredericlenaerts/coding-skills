@@ -1,6 +1,6 @@
 ---
-name: review-comments-verifier
-description: Checks one pull request review comment against the code, for the review-comments skill. Give it the comment text, the file and line it points at, the base branch and the ticket's goal. It returns a verdict with scope and path:line evidence. It is read-only. It never edits files, replies or resolves threads.
+name: address-review-verifier
+description: Checks one pull request review comment against the code, for the address-review skill. Give it the comment text, the file and line it points at, the base branch and the ticket's goal. It returns a verdict with scope and path:line evidence. It is read-only. It never edits files, replies or resolves threads.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: high
