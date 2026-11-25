@@ -16,11 +16,11 @@ The agents hold the house rules, the field ids and the layout. Do not repeat the
 
 1. Give `jira-ticket-brief` the facts: the user's words, what you found in the code, the Sentry issue ids, and whether it is a Story or a Bug. Ask for a draft and a duplicate search. Give facts, not wording.
 2. Show the user the draft, the field values and any duplicate. In the same message, ask for what is still open:
-   - Story: the estimation card. Read the `CATEGORIES` array in `/Users/frederic/git/bifrost/apps/estimation-cards/estimation-cards.html` and propose two or three cards with their points.
+   - Story: the estimation card. Read the `CATEGORIES` array in `apps/estimation-cards/estimation-cards.html` in the bifrost repository and propose two or three cards with their points.
    - Bug: Discovery and Has Viking impact. Give the brief's proposal and its reason.
    - The component, if the brief did not find one clear choice.
 3. Make the user's text changes to the draft yourself.
-4. Send `jira-ticket-apply` the line `approved: new-1` and the final payload in full: project, issue type, summary, description, `additional_fields` with ids, and the card name for a Story. Add a link only when the user asked for it.
+4. Send `jira-ticket-apply` the line `approved: new-1` and the final payload in full: project, issue type, summary, description, `additional_fields` with ids, and the card name for a Story. Add a link only when the user asked for it. For a Story, when the session does not run in the bifrost repository, also give the full path to the estimation cards file.
 5. Report the key and the URL in one line.
 
 ## Change a ticket

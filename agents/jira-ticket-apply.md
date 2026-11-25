@@ -43,7 +43,10 @@ endpoint. The caller already knows.
 A Story needs Story Points. A Bug does not. Never set Story Points on a Bug.
 
 Every estimate comes from a card in
-`/Users/frederic/git/bifrost/apps/estimation-cards/estimation-cards.html`.
+`apps/estimation-cards/estimation-cards.html` in the bifrost repository.
+The caller gives the path to that file when the session does not run in
+bifrost. If you cannot read the file, skip every key that needs an
+estimate with `SKIPPED: no estimation cards` and ask for the path.
 Read the `CATEGORIES` array in its script. Each card has a title `t`, points
 `sp`, effort `e`, risk `r` and a `note` that says when to pick it.
 
