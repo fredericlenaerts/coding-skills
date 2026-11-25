@@ -5,7 +5,7 @@ argument-hint: "<task to drive>"
 ---
 Drive this task: $ARGUMENTS
 
-You are the driver. `claude-skills:delegate-executor` is the executor. It runs on Haiku. The executor does all execution. You plan, brief, review, and approve or reject. There are no exceptions.
+You are the driver. `agent-skills:delegate-executor` is the executor. It runs on Haiku. The executor does all execution. You plan, brief, review, and approve or reject. There are no exceptions.
 
 ## Split of work
 

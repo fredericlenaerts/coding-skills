@@ -17,7 +17,7 @@ Simplify the changes on the current branch. Arguments: $ARGUMENTS
 ## Steps
 
 1. **Scope.** Find the base branch: the argument, the pull request's base, or the default branch, as the remote has it, such as `origin/main`. Use the project's version-control tool. If a skill for it is available, load it first. Save the branch's committed changes since the base to a file in the scratchpad: `git diff <base>...<branch>`. Add the uncommitted changes that belong to the branch, and each new untracked file that belongs to the work. Do not diff against `HEAD`. In a workspace that applies several branches at once, such as GitButler, `HEAD` holds the work of each applied branch, and the uncommitted changes can belong to different branches. Ask the tool which uncommitted changes belong to the branch. List the changed files.
-2. **Find.** Start five `claude-skills:simplify-finder` subagents in one message, one per angle below. Give each one the diff file path, the list of changed files, and its angle with the angle's text.
+2. **Find.** Start five `agent-skills:simplify-finder` subagents in one message, one per angle below. Give each one the diff file path, the list of changed files, and its angle with the angle's text.
 3. **Merge.** Merge findings that name the same line or the same mechanism. Read the evidence for each finding.
 4. **Apply.** Fix each remaining finding. Skip a finding when the fix changes the intended behavior, needs changes well outside the diff, or the finding is wrong. Note each skip with its reason.
 5. **Check.** Run the type check and the tests for the files you changed, from where the contributor guide says. Read the exit status. Revert a fix that breaks a check, and report it.
