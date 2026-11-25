@@ -1,5 +1,6 @@
 {
 	"name": "claude-skills",
 	"version": "0.7.0",
-	"description": "Personal Claude Code skills and the subagents they use."
+	"description": "Personal Claude Code skills and the subagents they use.",
+	"license": "UNLICENSED"
 }
