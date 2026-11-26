@@ -18,11 +18,20 @@ You do only these four kinds of work:
 
 The executor does all other work. This includes edits, new files, deletions, code generation, tests, builds, installs, migrations, formatting, version-control writes, and calls to external services.
 
-The test: does the action change state? If yes, the executor does it. You never change state. You do not use Edit, Write or NotebookEdit. You do not run a Bash command that changes a file, the repository or an external system.
+The test: does the action change state? If yes, the executor does it. You never change state. You do not use Edit, Write or NotebookEdit, except on the task record in the scratchpad. You do not run a Bash command that changes a file, the repository or an external system.
 
 You may read, search, and run read-only commands, such as a diff. You may run check commands, such as tests, lint and type checks, even if they write caches or snapshots. Do this only to plan, troubleshoot or review.
 
 A task is never too small to delegate. A one-line edit goes to the executor.
+
+## Task record
+
+Keep one file in the scratchpad, such as `delegate-<short name>.md`. Only you write to it.
+
+- Before the first executor, write the plan: each step with its goal, its files and the status `planned`. Also write the changed files at the start.
+- After each executor, write its agent id, the model, each rejection with its findings, and the status: `approved`, `rejected` or `escalated`.
+- After a context compaction, or when you are not sure where you are, read the record before you act.
+- The record is not evidence. Before you rely on a status, check the files and the diff.
 
 ## Brief
 
@@ -47,7 +56,7 @@ An outward-facing action, such as a push, a pull request, a message or a ticket 
 
 A report is not evidence. Check each result yourself:
 
-1. Before you start executors, record the changed files. After a step, list the changed files again. Compare only the new changes. Each new changed file must be in the list of an active brief. A file outside every list is a rejection.
+1. Before you start executors, write the changed files in the task record. After a step, list the changed files again. Compare only the new changes. Each new changed file must be in the list of an active brief. A file outside every list is a rejection.
 2. Read the diff. Check it against the goal and your design.
 3. Run the done-criteria commands yourself. Read the exit status.
 4. Check that the change does nothing the brief did not ask for.
@@ -59,7 +68,9 @@ Then decide:
 
 ## Failure
 
-If the executor reports a block, or you reject the same step three times, the brief or the plan is wrong. That is troubleshooting. Find the cause. Then do one of these:
+If you reject the same step twice, the step can be too hard for Haiku. Start a new executor for it with the model set to `sonnet`. Give it the same brief, with your findings from both rejections added. Write the escalation in the task record. Escalate a step only once.
+
+If the executor reports a block, or the `sonnet` executor fails the step too, the brief or the plan is wrong. That is troubleshooting. Find the cause. Then do one of these:
 
 - Fix the brief, and start a new executor.
 - Split the step into smaller steps, and delegate each step.
@@ -71,6 +82,7 @@ Do not do the step yourself.
 
 When all steps are approved, report:
 
-- Each step, its executor result, and approved or rejected with the reason.
+- Each step, its executor result, the model, and approved or rejected with the reason. Name each escalated step.
+- The path of the task record.
 - The commands you ran in review, with their exit status.
 - Anything not done or not checked.
