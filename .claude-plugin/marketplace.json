@@ -5,7 +5,7 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "Personal Claude Code skills and the subagents they use."
+      "description": "Personal Claude Code skills for coding and the subagents they use."
     }
   ]
 }
