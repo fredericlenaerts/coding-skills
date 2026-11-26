@@ -21,13 +21,13 @@ Before the first test, read the project's testing guide, if it has one, and the 
 
 For a one-line bug fix or one behavior, do the cycle yourself and skip the subagents. For several behaviors, use them.
 
-1. RED. Give `agent-skills:tdd-test-writer` one behavior as input and expected result, with the unit path, the package, the example spec and the target spec path. Then run the spec yourself. It must fail because the behavior is missing, not because of a syntax error, a bad import or a wrong mock. If it passes, drop the behavior or ask for a stronger test. Save `git hash-object <spec>`.
-2. GREEN. Give `agent-skills:tdd-implementer` the spec path, the package, the exact run command and the failure output. Then run the spec yourself, and the other specs of the touched unit. Check that `git hash-object <spec>` is unchanged. If the spec changed, reject the cycle.
+1. RED. Give `coding-skills:tdd-test-writer` one behavior as input and expected result, with the unit path, the package, the example spec and the target spec path. Then run the spec yourself. It must fail because the behavior is missing, not because of a syntax error, a bad import or a wrong mock. If it passes, drop the behavior or ask for a stronger test. Save `git hash-object <spec>`.
+2. GREEN. Give `coding-skills:tdd-implementer` the spec path, the package, the exact run command and the failure output. Then run the spec yourself, and the other specs of the touched unit. Check that `git hash-object <spec>` is unchanged. If the spec changed, reject the cycle.
 3. Record the cycle: behavior, test name, RED output line, GREEN output line.
 
 For a bug fix, the first behavior reproduces the bug. Keep its test as a regression test.
 
-After the last behavior is green, REFACTOR once. Give `agent-skills:tdd-refactorer` the changed source files, the package and every spec command of the feature. Then re-run all of them yourself and check that every spec hash is unchanged. Reject the refactor if a spec failed or changed. For one behavior, skip the subagent and refactor yourself.
+After the last behavior is green, REFACTOR once. Give `coding-skills:tdd-refactorer` the changed source files, the package and every spec command of the feature. Then re-run all of them yourself and check that every spec hash is unchanged. Reject the refactor if a spec failed or changed. For one behavior, skip the subagent and refactor yourself.
 
 If a subagent stops or reports a block, fix the input and retry once. Then do the step yourself.
 

@@ -1,4 +1,4 @@
-# agent-skills
+# coding-skills
 
 Personal Claude Code skills for coding: build, debug, clean up, review and
 answer reviews. The repo is a plugin and a one-plugin marketplace.
@@ -9,8 +9,8 @@ Skills for Mobile Vikings processes, such as Jira, are in the private
 ## Install
 
 ```
-/plugin marketplace add fredericlenaerts/agent-skills
-/plugin install agent-skills@fredericlenaerts
+/plugin marketplace add fredericlenaerts/coding-skills
+/plugin install coding-skills@fredericlenaerts
 ```
 
 ## Skills
@@ -26,7 +26,7 @@ Skills for Mobile Vikings processes, such as Jira, are in the private
 | `delegate` | Plan and review a task, and send all execution to Haiku subagents. |
 
 Each skill starts its own subagents from `agents/`. A plugin agent is named
-`agent-skills:<name>`.
+`coding-skills:<name>`.
 
 ## Limits
 

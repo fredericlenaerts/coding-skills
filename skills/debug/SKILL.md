@@ -72,11 +72,11 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - A reproduction that fails for another reason, such as a bad import or a wrong mock, is not a reproduction.
 3. **Hunt.**
    - `low`: do it yourself. Read the stack trace and the code on its path. Write two hypotheses or more, each with a check.
-   - Other levels: start one `agent-skills:debug-hunter` subagent per angle of the level, all in one message. For `max`, set the model to `opus`. Give each one the blackboard path, its angle's section from `angles.md` and the maximum number of hypotheses. Each returns a JSON array of hypotheses.
+   - Other levels: start one `coding-skills:debug-hunter` subagent per angle of the level, all in one message. For `max`, set the model to `opus`. Give each one the blackboard path, its angle's section from `angles.md` and the maximum number of hypotheses. Each returns a JSON array of hypotheses.
    - Merge hypotheses that name the same mechanism. Keep the one with the most exact check. Add each one to the blackboard as `open`, with a new id.
 4. **Verify.**
    - `low`: run each check yourself.
-   - Other levels: start one `agent-skills:debug-verifier` subagent per open hypothesis, in parallel. For `max`, set the model to `opus`. Give each one the blackboard path, the hypothesis id and the reproduction command. Write its verdict and evidence on the blackboard.
+   - Other levels: start one `coding-skills:debug-verifier` subagent per open hypothesis, in parallel. For `max`, set the model to `opus`. Give each one the blackboard path, the hypothesis id and the reproduction command. Write its verdict and evidence on the blackboard.
    - A verifier can ask for a probe: a temporary log line, a probe spec, or a change to a value. Verifiers run in parallel and must not edit the code, so you add each probe. Add one probe at a time, and write it under Changes. Run it, write the result on the blackboard as a fact, then remove the probe. Then run that verifier again with the new fact.
 5. **Decide.** A hypothesis is the root cause when all of these are true:
    - Its verifier returned `CONFIRMED`.
@@ -89,7 +89,7 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    If no hypothesis passes, start the next hunt round from step 3. Give the hunters the blackboard, which now has the refuted hypotheses and the new facts. After the last round of the level, stop. Report the open and unresolved hypotheses, and ask the user for the one observation that would decide between them. Name the exact observation, such as a log line, a Sentry tag or a device and OS version.
 6. **Fix.** Skip this step with `--no-fix`.
    - Fix the root cause, not the symptom. A guard at the crash site is a symptom fix when the bad value comes from earlier. If the root cause is outside the project's code, fix it at the nearest point that the project controls, and say so in the report.
-   - Load the `agent-skills:tdd` skill and follow it. Give it the root cause with its `path:line`, and the reproduction spec as the first behavior. That spec is the regression test. If there is no reproduction spec, its first behavior is a spec that fails because of the root cause.
+   - Load the `coding-skills:tdd` skill and follow it. Give it the root cause with its `path:line`, and the reproduction spec as the first behavior. That spec is the regression test. If there is no reproduction spec, its first behavior is a spec that fails because of the root cause.
    - If the fix does not make the regression test pass after two attempts, the root cause is probably wrong. Stop the `tdd` cycle. Write what the attempts showed on the blackboard as facts, set the hypothesis to `unresolved`, and go back to step 3.
 7. **Clean up.** Read each row under Changes. Make sure that each probe is removed: read the file again. Only the regression test and the fix can stay. Do not compare the whole working tree with an earlier state, and do not revert a file that is not under Changes. Other branches or agents can have uncommitted changes in the same working tree.
 8. **Report.** Give:
@@ -100,7 +100,7 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - each command with its exit status;
    - what is still not known, and each risk, such as other callers with the same pattern.
 
-   Give the blackboard path. If no ticket exists for the bug, offer to log one with a ticket skill, if one is available. If there is a fix, name the `agent-skills:ready` skill as the next step.
+   Give the blackboard path. If no ticket exists for the bug, offer to log one with a ticket skill, if one is available. If there is a fix, name the `coding-skills:ready` skill as the next step.
 
 ## Without subagents
 
