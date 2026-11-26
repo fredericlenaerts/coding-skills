@@ -21,6 +21,7 @@ Skills for Mobile Vikings processes, such as Jira, are in the private
 | `simplify` | Clean up a branch's changed code from five angles, and apply the fixes. |
 | `ready` | Make a branch ready for review: clean up, check scope and ticket, run every gate, make scoped commits, push once. |
 | `address-review` | Verify, fix, answer and resolve the review comments on a pull request. |
+| `grill` | Question the user one round at a time, with a recommended answer per question, until no decision is open. |
 | `debug` | Find a bug's root cause with competing hypotheses, a verifier per hypothesis and a reproduction, then fix it with `tdd`. |
 | `review` | Review a pull request or branch for bugs, CLAUDE.md rules and cleanups, at five effort levels, with a verifier per finding. |
 | `delegate` | Plan and review a task, and send all execution to Haiku subagents. |
@@ -32,3 +33,9 @@ Each skill starts its own subagents from `agents/`. A plugin agent is named
 
 Plugin agents ignore the `hooks` field. The `tdd` agents therefore have no
 path guard. The skill checks the files each subagent changed instead.
+
+## Credits
+
+`grill` is adapted from the `grilling` skill by Matt Pocock
+(https://github.com/mattpocock/skills), under the MIT license. The license is
+in `skills/grill/LICENSE`.
