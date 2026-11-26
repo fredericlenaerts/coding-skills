@@ -3,7 +3,7 @@
   "owner": { "name": "fredericlenaerts" },
   "plugins": [
     {
-      "name": "agent-skills",
+      "name": "coding-skills",
       "source": "./",
       "description": "Personal Claude Code skills for coding and the subagents they use."
     }

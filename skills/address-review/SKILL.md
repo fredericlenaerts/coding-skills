@@ -19,15 +19,15 @@ Handle the review comments on: $ARGUMENTS
 ## Steps
 
 1. **Collect.** Find the pull request for the branch. Read its review threads, the bodies of its reviews and its issue comments. Get each thread's resolved state. Skip a thread that is already resolved or already answered by the user. A point in a review body or an issue comment has no thread. Handle it like a thread comment, but answer it in step 7.
-2. **Verify.** Start one `agent-skills:address-review-verifier` subagent per comment, all in parallel. Give each one the comment text, the code location, the base branch of the pull request and the ticket's goal, not your own opinion. Do not ask a verifier for a long run, such as timing slow code on a large input. Read the evidence. Then give each comment one verdict:
+2. **Verify.** Start one `coding-skills:address-review-verifier` subagent per comment, all in parallel. Give each one the comment text, the code location, the base branch of the pull request and the ticket's goal, not your own opinion. Do not ask a verifier for a long run, such as timing slow code on a large input. Read the evidence. Then give each comment one verdict:
    - valid and worth doing
    - valid, but not for this PR (say why, and propose a follow-up ticket)
    - valid but not worth doing (say why)
    - wrong (say what the code does)
 
    Judge the scope. A problem that this pull request caused, or that its ticket asks to fix, is in scope. An old problem is worth doing here only when the fix is small and has little impact. Otherwise it is "valid, but not for this PR". Judge what the change does in practice, not only whether the comment is true.
-3. **Fix.** For one or two small fixes, make them yourself. For three or more, start one `agent-skills:address-review-fixer` subagent for all of them. Give it the comments in order, each with its text, location, evidence and suggested fix. Do not start fixers in parallel, because they share one working tree. If the fixer stops without a report, read the diff yourself.
-4. **Check the fixes.** Run the checks for the code you touched, and read the exit status. Read the diff. Start one `agent-skills:address-review-verifier` subagent per fixed comment, all in parallel. Give each one the comment, its location and the diff of the fix. Ask if the fix resolves the comment and does nothing else. Send a fix that is wrong, incomplete or beyond the comment back to the fixer, or redo it yourself. Do not go on until every fix passes. You may skip the verifier for a rename, a move or a change to a code comment. Say so in step 6.
+3. **Fix.** For one or two small fixes, make them yourself. For three or more, start one `coding-skills:address-review-fixer` subagent for all of them. Give it the comments in order, each with its text, location, evidence and suggested fix. Do not start fixers in parallel, because they share one working tree. If the fixer stops without a report, read the diff yourself.
+4. **Check the fixes.** Run the checks for the code you touched, and read the exit status. Read the diff. Start one `coding-skills:address-review-verifier` subagent per fixed comment, all in parallel. Give each one the comment, its location and the diff of the fix. Ask if the fix resolves the comment and does nothing else. Send a fix that is wrong, incomplete or beyond the comment back to the fixer, or redo it yourself. Do not go on until every fix passes. You may skip the verifier for a rename, a move or a change to a code comment. Say so in step 6.
 5. **Amend.** Find the commit that owns each changed file. Amend the fix into that commit. If a fix does not clearly belong to one commit, ask the user.
 6. **Ask.** Show the user:
    - the comments you fixed, and the comments you declined with the reason;
