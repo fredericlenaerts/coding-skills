@@ -58,6 +58,8 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
 
 1. **Facts.** Collect what is known. Write each fact on the blackboard.
    - From a Sentry issue, if the session has Sentry tools: the stack trace, the release where it was first seen, the platforms and versions, the event and user counts, and the tags that differ from a normal session. Read two or three events, not only the summary.
+     - Sentry can split one error into several issues, such as one per browser, bundle or release. Count the events with an event search on the error message over the whole project, not with the count of one issue. Write each issue that the search finds as a fact.
+     - The first-seen date of an issue can be the start of Sentry's retention, not the start of the bug. Compare it with the oldest event of any kind in the project. If the two dates are close, write that the start date is unknown.
    - From a ticket, if the session has Jira tools: the steps, the expected result and the actual result.
    - From the user: the symptom, and when it started.
    - Set the refs. The bad ref is the code that has the bug. For a bug in a release, it is that release's tag or commit. For a bug that you see only in the working tree, it is the working tree. Otherwise it is the base branch as the remote has it, such as `origin/main`. The good ref is the last release or commit without the bug, if the facts show it. Many causes are in the changes between the two. If a ref is not on this machine, fetch it with the project's version-control tool.
