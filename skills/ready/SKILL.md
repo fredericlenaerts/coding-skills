@@ -1,7 +1,7 @@
 ---
 name: ready
 description: "Make the current branch ready for review before anyone else sees it: simplify, remove temporary work and extra comments, check the scope and the ticket, add the regression test, review, write down what was learned, run every gate, squash into scoped commits, then ask before one push. Use when the user asks to make a branch or PR ready for review, or to clean up an agent's work before a PR."
-argument-hint: "[base branch] [skip-review]"
+argument-hint: "[base branch] [skip-review] [review=<level>]"
 ---
 Make the current branch ready for review. Arguments: $ARGUMENTS
 
@@ -37,7 +37,7 @@ Keep one file in the scratchpad, such as `ready-<branch>.md`. Only you write to 
    - Revert each unrelated change. A small cleanup of code that the branch touches can stay, in its own commit. Ask about each unsure item.
    - Ask the user about each gap against the ticket. Do not add scope without the user's word.
    - For a bug fix without a regression test, write one, with the `coding-skills:tdd` skill when it is available. If a test is not practical, say why. Keep this reason for the pull request description.
-5. **Review.** Skip this step when the arguments contain `skip-review`. Run the `coding-skills:review` skill on the branch with `--base <base branch>`. Read the evidence for each finding. Fix each `important` finding. List the `pre_existing` and `nit` findings, and ask about them.
+5. **Review.** Skip this step when the arguments contain `skip-review`. Run the `coding-skills:review` skill on the branch with `--base <base branch>` and a level. Use the level from `review=<level>` in the arguments. Otherwise, count the changed lines in the diff file from step 3, without lockfiles and generated files. Below 20 lines, use `low`. Use `medium` instead when the diff touches authentication, payments, stored data, a migration or a public API. From 20 lines, use `high`. Write the level and the reason in the progress record. Read the evidence for each finding. Fix each `important` finding. List the `pre_existing` and `nit` findings, and ask about them.
 6. **Write down what was learned.** Ask: did this work teach a fact that a future reader must learn again, and that the code cannot show? If yes, write it where the contributor guide says. Do not write down what the code, the config or the ticket already state.
 7. **Run the gates.** Start one `coding-skills:ready-gates` subagent. Give it the exact gate commands for the touched packages and the directory to run them from. Include format, lint, type check, tests and the unused-code check, if the project has them. Fix each failure that this branch caused, then start the gates again. Name each failure that comes from elsewhere.
 8. **Make scoped commits.** Squash the branch and make one commit per coherent change. Keep tests in the commit with the behavior they test. Put docs, generated output and mechanical cleanup in their own commits when each commit still makes sense alone. Write each message by the project's commit convention, and run its message linter if it has one.
