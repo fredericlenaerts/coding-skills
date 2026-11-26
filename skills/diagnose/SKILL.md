@@ -1,5 +1,5 @@
 ---
-name: debug
+name: diagnose
 description: "Find the root cause of a bug with competing hypotheses before any fix: collect the facts, reproduce, let hunter subagents propose hypotheses from different angles, let a verifier try to prove each one false, then fix the confirmed cause with the tdd skill. Use when the user asks to debug, investigate or find the cause of a bug, a crash, a regression, a Sentry issue or a failing test."
 argument-hint: "[low|high|max] <symptom, error, Sentry issue or ticket> [--no-fix]"
 ---
@@ -32,7 +32,7 @@ Use `low` when the cause is one step from the stack trace. If a `low` pass does 
 
 ## Blackboard
 
-Keep one file in the scratchpad, such as `debug-<short name>.md`. Only you write to it. Give its path to each subagent.
+Keep one file in the scratchpad, such as `diagnose-<short name>.md`. Only you write to it. Give its path to each subagent.
 
 ```
 ## Refs
@@ -72,11 +72,11 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - A reproduction that fails for another reason, such as a bad import or a wrong mock, is not a reproduction.
 3. **Hunt.**
    - `low`: do it yourself. Read the stack trace and the code on its path. Write two hypotheses or more, each with a check.
-   - Other levels: start one `coding-skills:debug-hunter` subagent per angle of the level, all in one message. For `max`, set the model to `opus`. Give each one the blackboard path, its angle's section from `angles.md` and the maximum number of hypotheses. Each returns a JSON array of hypotheses.
+   - Other levels: start one `coding-skills:diagnose-hunter` subagent per angle of the level, all in one message. For `max`, set the model to `opus`. Give each one the blackboard path, its angle's section from `angles.md` and the maximum number of hypotheses. Each returns a JSON array of hypotheses.
    - Merge hypotheses that name the same mechanism. Keep the one with the most exact check. Add each one to the blackboard as `open`, with a new id.
 4. **Verify.**
    - `low`: run each check yourself.
-   - Other levels: start one `coding-skills:debug-verifier` subagent per open hypothesis, in parallel. For `max`, set the model to `opus`. Give each one the blackboard path, the hypothesis id and the reproduction command. Write its verdict and evidence on the blackboard.
+   - Other levels: start one `coding-skills:diagnose-verifier` subagent per open hypothesis, in parallel. For `max`, set the model to `opus`. Give each one the blackboard path, the hypothesis id and the reproduction command. Write its verdict and evidence on the blackboard.
    - A verifier can ask for a probe: a temporary log line, a probe spec, or a change to a value. Verifiers run in parallel and must not edit the code, so you add each probe. Add one probe at a time, and write it under Changes. Run it, write the result on the blackboard as a fact, then remove the probe. Then run that verifier again with the new fact.
 5. **Decide.** A hypothesis is the root cause when all of these are true:
    - Its verifier returned `CONFIRMED`.
