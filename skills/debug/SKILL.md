@@ -100,7 +100,7 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - each command with its exit status;
    - what is still not known, and each risk, such as other callers with the same pattern.
 
-   Give the blackboard path. If no ticket exists for the bug, offer to log one with the `agent-skills:jira-ticket` skill. If there is a fix, name the `agent-skills:ready` skill as the next step.
+   Give the blackboard path. If no ticket exists for the bug, offer to log one with a ticket skill, if one is available. If there is a fix, name the `agent-skills:ready` skill as the next step.
 
 ## Without subagents
 

@@ -1,6 +1,10 @@
 # agent-skills
 
-Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
+Personal Claude Code skills for coding: build, debug, clean up, review and
+answer reviews. The repo is a plugin and a one-plugin marketplace.
+
+Skills for Mobile Vikings processes, such as Jira, are in the private
+`fredericlenaerts/mv-skills` plugin.
 
 ## Install
 
@@ -20,7 +24,6 @@ Personal Claude Code skills. The repo is a plugin and a one-plugin marketplace.
 | `debug` | Find a bug's root cause with competing hypotheses, a verifier per hypothesis and a reproduction, then fix it with `tdd`. |
 | `review` | Review a pull request or branch for bugs, CLAUDE.md rules and cleanups, at five effort levels, with a verifier per finding. |
 | `delegate` | Plan and review a task, and send all execution to Haiku subagents. |
-| `jira-ticket` | Create or update a ticket on the Mobile Vikings FE board in house style, with a duplicate search and a checked write. |
 
 Each skill starts its own subagents from `agents/`. A plugin agent is named
 `agent-skills:<name>`.
@@ -29,7 +32,3 @@ Each skill starts its own subagents from `agents/`. A plugin agent is named
 
 Plugin agents ignore the `hooks` field. The `tdd` agents therefore have no
 path guard. The skill checks the files each subagent changed instead.
-
-The `jira-ticket` guards run as plugin hooks in `hooks/hooks.json` instead.
-Plugin hooks are active in every session, so they also check a Jira create,
-edit or link that the main thread makes without the skill.
