@@ -1,6 +1,6 @@
 {
 	"name": "coding-skills",
-	"version": "0.13.0",
+	"version": "0.14.0",
 	"description": "Personal Claude Code skills for coding and the subagents they use.",
 	"license": "UNLICENSED"
 }
