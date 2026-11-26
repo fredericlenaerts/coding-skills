@@ -16,9 +16,20 @@ Make the current branch ready for review. Arguments: $ARGUMENTS
 - Use the project's version-control tool. If a skill for it is available, load it before you commit, squash or push.
 - Report every step that you skipped, and why.
 
+## Progress record
+
+Keep one file in the scratchpad, such as `ready-<branch>.md`. Only you write to it.
+
+- In step 1, write the base branch, the ticket, the gate commands, where to run them, the commit convention and the place for docs.
+- After each step, write its result: done, skipped with the reason, or the questions that are open for the user.
+- Keep the files that this skill changed, the last step that changed code, and the step after which the gates last ran.
+- The gates are current only when they last ran after the last step that changed code. Check this before step 8.
+- After a context compaction, read the record before you act. Do not run a step again that the record shows as done, unless the code changed after it.
+- The record is not evidence of a check. Before you report a check, read its output or run it again.
+
 ## Steps
 
-1. **Collect.** Find the base branch: the argument, the pull request's base, or the default branch. Update from it with the project's version-control tool. Find the ticket from the branch name, the commits or the pull request. If you can read the ticket, read its goal. Read the project's contributor guide (`AGENTS.md` or `CLAUDE.md`). Write down the exact gate commands, where to run them, the commit convention and the place for docs.
+1. **Collect.** Find the base branch: the argument, the pull request's base, or the default branch. Update from it with the project's version-control tool. Find the ticket from the branch name, the commits or the pull request. If you can read the ticket, read its goal. Read the project's contributor guide (`AGENTS.md` or `CLAUDE.md`). Write the exact gate commands, where to run them, the commit convention and the place for docs in the progress record.
 2. **Simplify.** Run the `agent-skills:simplify` skill with the base branch. It also removes the comments that add nothing. Read the diff that it made.
 3. **Check.** Save the branch's diff to a file in the scratchpad, as the Scope step of the `agent-skills:simplify` skill says. Start one `agent-skills:ready-checker` subagent. Give it the diff file path, the base branch, the branch, the ticket's goal and the ticket text, and say whether the branch fixes a bug. Do not give it your own view of the change. It returns leftovers, changes outside the scope, gaps against the ticket and the regression-test state.
 4. **Apply.** Read the evidence for each item, then act:
