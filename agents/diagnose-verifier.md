@@ -1,6 +1,6 @@
 ---
-name: debug-verifier
-description: Tests one root-cause hypothesis against the code and the facts, for the debug skill. Give it the blackboard path, the hypothesis id and the reproduction command. It runs the check and returns CONFIRMED, REFUTED or UNRESOLVED with evidence as JSON, or the probe it needs. It never edits project files or touches version control.
+name: diagnose-verifier
+description: Tests one root-cause hypothesis against the code and the facts, for the diagnose skill. Give it the blackboard path, the hypothesis id and the reproduction command. It runs the check and returns CONFIRMED, REFUTED or UNRESOLVED with evidence as JSON, or the probe it needs. It never edits project files or touches version control.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: high
