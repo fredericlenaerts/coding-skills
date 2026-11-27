@@ -20,7 +20,10 @@ The path of the blackboard and one request, in one of two forms:
 - **Events.** A list of event ids or issue ids, and the questions to answer
   for each event. For an issue id, the request says how many events to read
   and which ones, such as the newest three. With no number, read the newest
-  three.
+  three. In one request, read at most three breadcrumb trails and at most
+  ten events in all. A trail is large, and each tool result stays in your
+  context. If the request asks for more, read up to the limits in the order
+  of the request. List the others in `notes` as not read.
 - **Aggregate.** A query: the error message or another filter, the project
   or "all projects", the period, and the fields to group by, such as the
   issue, the release or the browser.
@@ -43,16 +46,29 @@ The path of the blackboard and one request, in one of two forms:
    - For an aggregate, search over the scope and the period of the request.
      If the tool translates your words into a query, give the query that the
      tool reports it ran, not your words.
-4. Answer each question for each event or aggregate row:
+4. For each event with breadcrumbs, check if the trail is cut off. This is
+   a rule, not a judgment:
+   - Find the time when the page was served or the app started, in the
+     event's tags or context. Compare it with the time of the first
+     breadcrumb.
+   - If the first breadcrumb is more than 10 seconds later, the trail is
+     cut off. If the event does not show the start time, treat the trail as
+     cut off.
+   - When the trail is cut off, each question about the start of the
+     session, such as "logged in at the start", is `not visible`. Give the
+     start time, the time of the first breadcrumb and the gap in the quote.
+     Do not use the first breadcrumb as the start of the session.
+5. Answer each question for each event or aggregate row:
    - `seen`: the answer is in the data. Quote the value or the line, short.
    - `not visible`: the data cannot answer it, for example the breadcrumb
-     trail is cut off, the tag is not set, or the period is outside
+     trail is cut off by step 4, the tag is not set, or the period is outside
      retention. Say why.
-5. For a time question, give each time in UTC, as Sentry shows it, and the
+6. For a time question, give each time in UTC, as Sentry shows it, and the
    difference in seconds when the question compares two times. For a
    breadcrumb question, quote at most three matching breadcrumbs, each
-   shorter than 200 characters. Never copy a whole payload.
-6. Stop when each question has an answer for each event or row.
+   shorter than 200 characters. Never copy a whole payload. Read each
+   breadcrumb trail once.
+7. Stop when each question has an answer for each event or row.
 
 ## Personal data
 
