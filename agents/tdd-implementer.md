@@ -3,7 +3,7 @@ name: tdd-implementer
 description: Makes one failing spec pass with the least production code, for the tdd skill. Give it the spec path, the package name, the exact run command and the failure output. It edits only non-test files. It never changes a spec.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: haiku
-effort: xhigh
+effort: high
 maxTurns: 25
 ---
 
