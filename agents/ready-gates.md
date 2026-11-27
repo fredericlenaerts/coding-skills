@@ -3,6 +3,7 @@ name: ready-gates
 description: Runs the quality gates that the caller names, for the ready skill, and returns pass or fail per gate with the first errors. Give it the exact commands and the directory to run them from. It never fixes anything and never touches version control.
 tools: Bash, Read
 model: haiku
+effort: low
 maxTurns: 20
 ---
 
