@@ -14,7 +14,10 @@ bug started. Use `git log -S<text> <bad ref>` and
 ref is the working tree, use the base branch as the remote has it, such as
 `origin/main`, as the ref for history. Also look for a dependency version
 change in the lockfile and a configuration change in the same range. A change that only moved code can
-still change the order of calls or the time when a value is read.
+still change the order of calls or the time when a value is read. To tie a
+change to the start of the bug, your check can be a Sentry question: the
+event count per release, or the first release with the error. The main agent
+gets the answer through its reader.
 
 ### Data
 
@@ -46,6 +49,13 @@ flag, an experiment group, a build setting, an environment variable. For each
 difference that the facts show, find the code that behaves differently
 because of it. Check platform-specific files and the configuration that the
 build reads.
+
+You cannot read Sentry. Your check can be a Sentry question: a tag to
+compare between the events with the bug and the events without it, a count
+split by release or browser, or a breadcrumb to look for just before the
+error. Write the exact question, the issue or the query with the project and
+the period, and both results. The main agent gets the answer from Sentry
+through its reader.
 
 ### Error path
 
