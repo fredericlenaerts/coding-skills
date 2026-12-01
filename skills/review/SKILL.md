@@ -1,7 +1,7 @@
 ---
 name: review
-description: "Review a pull request or the current branch for bugs, broken CLAUDE.md rules and cleanups, at an effort level from low to max. Finder subagents each take one angle, a verifier checks each candidate, and the report ranks the findings by severity. Use when the user asks for a code review of a pull request or branch, or a pre-push review. --fix applies the findings, --comment posts them on the pull request."
-argument-hint: "[low|medium|high|xhigh|max] [PR number | branch] [--base <branch>] [--fix] [--comment] [--max-findings <n|all>]"
+description: "Review a pull request or the current branch for bugs and broken CLAUDE.md rules, at an effort level from low to max. Finder subagents each take one angle, a verifier checks each candidate, and the report ranks the findings by severity. Use when the user asks for a code review of a pull request or branch, or a pre-push review. --cleanups also looks for reuse, simplification, efficiency and depth, --fix applies the findings, --comment posts them on the pull request."
+argument-hint: "[low|medium|high|xhigh|max] [PR number | branch] [--base <branch>] [--cleanups] [--fix] [--comment] [--max-findings <n|all>]"
 ---
 Review the target. Arguments: $ARGUMENTS
 
@@ -22,10 +22,12 @@ The first argument can be a level. With no level, use `high`.
 | Level | Finders | Candidates per angle | Verify | Sweep | Default limit |
 |---|---|---|---|---|---|
 | `low` | none: one pass by you | - | none | no | 8 |
-| `medium` | 8: A, B, C, Reuse, Simplification, Efficiency, Depth, Conventions | 6 | precision | no | 10 |
-| `high` | the same 8 | 6 | recall | no | 15 |
-| `xhigh` | 10: A to E, Reuse, Simplification, Efficiency, Depth, Conventions | 8 | precision | yes | 20 |
-| `max` | the same 10, on `opus` | 8 | precision, on `opus` | yes | all |
+| `medium` | 4: A, B, C, Conventions | 6 | precision | no | 10 |
+| `high` | the same 4 | 6 | recall | no | 15 |
+| `xhigh` | 6: A to E, Conventions | 8 | precision | yes | 20 |
+| `max` | the same 6, on `opus` | 8 | precision, on `opus` | yes | all |
+
+`--cleanups` adds the four cleanup angles to each level from `medium`: Reuse, Simplification, Efficiency and Depth. Use it when the author did not run a cleanup step, such as the `simplify` skill.
 
 `--max-findings <n>` or `--max-findings all` replaces the default limit.
 
@@ -40,7 +42,7 @@ The first argument can be a level. With no level, use `high`.
    - If the head ref is not the working tree, the files on disk can differ from the diff. Read a file at the head with `git show <head ref>:<path>`, and tell each subagent to do the same.
    - If the target does not exist, or the diff is empty, say so in one sentence and stop.
 2. **Find.**
-   - `low`: do it yourself, with no subagents. Read the diff once. Skip the hunks in test and fixture files. Report the bugs that the hunk alone shows: a wrong or inverted condition, an off-by-one error, a null or undefined access where nearby lines show that the value can be missing, a removed guard, a check that treats zero as missing, a missing `await`, a copy that uses the wrong variable, an error that a catch block hides when it must pass it on. Also report new code that copies a helper visible in the diff, and dead code that the diff leaves. Do not report style, names, speed, missing tests, or anything outside the hunk. Aim for at least as many findings as there are changed files, up to 4. If you have fewer, read the largest changed file and each removed block again. Then go to step 5, with each finding kept and no verdict.
+   - `low`: do it yourself, with no subagents. Read the diff once. Skip the hunks in test and fixture files. Report the bugs that the hunk alone shows: a wrong or inverted condition, an off-by-one error, a null or undefined access where nearby lines show that the value can be missing, a removed guard, a check that treats zero as missing, a missing `await`, a copy that uses the wrong variable, an error that a catch block hides when it must pass it on. With `--cleanups`, also report new code that copies a helper visible in the diff, and dead code that the diff leaves. Do not report style, names, speed, missing tests, or anything outside the hunk. Aim for at least as many findings as there are changed files, up to 4. If you have fewer, read the largest changed file and each removed block again. Then go to step 5, with each finding kept and no verdict.
    - Other levels: start one `coding-skills:review-finder` subagent per angle of the level, all in one message. For `max`, set the model to `opus`. Give each one the diff file path, the head ref, its angle's section from `angles.md` and the maximum number of candidates. Each returns a JSON array of candidates.
    - Tell the finders to return every candidate that has a failure scenario they can name. A finder that drops a candidate it half believes skips the verifier, and that is the main cause of missed bugs.
 3. **Verify.** Merge candidates that name the same defect at the same place for the same reason. Keep the one with the most concrete failure scenario. At `xhigh` and `max`, keep both when two angles flag the same line for different reasons. Start one `coding-skills:review-verifier` subagent per candidate, in parallel. For `max`, set the model to `opus`. Give each one the diff file path, the head ref, the candidate and the rubric of the level, from below. Keep the candidates with the verdict `CONFIRMED` or `PLAUSIBLE`. Drop `REFUTED`.
@@ -52,7 +54,7 @@ The first argument can be a level. With no level, use `high`.
 
 ## Verify rubrics
 
-Give the verifier the rubric of the level.
+Give the verifier the rubric of the level. For a cleanup or a conventions candidate, also give it the cleanup rule below, at every level.
 
 **Precision** (`medium`, `xhigh`, `max`):
 
@@ -65,7 +67,10 @@ Give the verifier the rubric of the level.
 - Use `PLAUSIBLE` when the state is realistic, even if it is rare or depends on the runtime: a race, a null or undefined value on a path that can occur (an error handler, a cold cache, a missing optional field), zero treated as missing, an off-by-one error on a boundary that the code does not exclude, retries that pile up or a partial failure, a regex or an allowlist that lost an anchor.
 - Use `REFUTED` only when the code shows it: the finding is wrong (quote the line), it cannot happen (show the type, the constant or the invariant), this diff already handles it (cite the guard), or it is style with no visible effect.
 
-For a cleanup candidate, `CONFIRMED` means that the cost is real, for example that the named helper exists and does the same job.
+**Cleanup rule** (cleanup and conventions candidates, every level):
+
+- `CONFIRMED` needs a cost that you can show: the named helper exists at `path:line` and does the same job, the wasted work runs on a hot path or in a loop, or the broken rule is quoted from its file.
+- `REFUTED` when the only cost is readability, a reader who could misread the code, or one cheap extra call. The recall limits on `REFUTED` do not apply to these candidates.
 
 ## Report
 
@@ -76,7 +81,7 @@ Each finding has `file`, `line`, `summary`, `short_summary`, `failure_scenario`,
 - `verdict`: the verifier's verdict. Leave it out at `low`.
 - `severity`:
   - `important`: a bug that the change adds or makes worse, and that must be fixed before the merge. A rare trigger does not lower the severity if someone can hit it.
-  - `nit`: a minor issue that is worth a fix but does not block the merge: a broken CLAUDE.md rule, a cleanup, or a bug that harms nobody, such as a wrong log line.
+  - `nit`: a minor issue that is worth a fix but does not block the merge: a broken CLAUDE.md rule, a cleanup from `--cleanups`, or a bug that harms nobody, such as a wrong log line.
   - `pre_existing`: a bug that was in the code before the change. A bug in unchanged lines is `pre_existing` when the change only fails to fix it, and `important` when the change exposes it again. Use the verifier's `introduced` field.
   - The severity only labels and orders a finding. Do not drop a finding because of its severity. The order is `important`, then `pre_existing`, then `nit`.
 - `summary`: two or three short sentences. First, the problem as a user of the code sees it. Then where it happens and what sets it off. End with "Fix:" and the change to make, or what to check if you are not sure.
