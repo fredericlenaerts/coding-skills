@@ -28,7 +28,7 @@ Keep one file in the scratchpad, such as `grill-<short name>.md`. When a caller 
 
 ```
 ## Decisions
-Q1 | question | depends on Q.. | status | answer | source
+D1 | decision | depends on D.. | status | asked as Q.. | answer | source
 ```
 
 The status is `open`, `waiting for a fact` or `settled`. The source is `user`, or the fact with its `path:line`, page or command. Never delete a row.
@@ -45,18 +45,35 @@ The status is `open`, `waiting for a fact` or `settled`. The source is `user`, o
 4. **Ask one round.** Ask each frontier question that needs the user, in one message. If there are more than five, ask the five that unblock the most other questions. Use this format:
 
    ```
-   **Q1 - <title>**: <the question, with the choices and the facts that matter, each with its source>
+   **Q1 - <title>**
+   <one question, for one decision>
 
-   Recommended: <your answer, and one sentence on why>
+   <at most three sentences of context>
+
+   - **(a) <choice>** - <its effect, in one line> ← recommended
+   - **(b) <choice>** - <its effect, in one line>
+
+   Recommended: (a), because <one sentence>.
+   Sources: <path:line, page or command>, ...
 
    ---
 
    **Q2 - ...**
    ```
 
-   Write each question so that "yes" accepts the recommended answer. Then stop and wait for the answers.
+   Write each question by these rules:
+   - Put the question first. The user must understand it without the rest of the message. Ask for one decision only.
+   - Give the context and each choice as effects: what a user sees, what breaks, what it costs. Keep the mechanism in the log.
+   - Put the sources on the `Sources` line, not in the sentences.
+   - Use the name that the user would use for a thing. If you must use an internal term, say in a few words what it is.
+   - Give lettered choices, also for a yes or no decision.
+   - Give only the facts that change the choice.
+   - Keep each question below about 100 words. If it needs more, split it, or settle a fact first.
+   - Number the questions in the order you ask them, across all rounds. Write that number in the log. Say in the round when you merged or dropped a question that the user saw.
+
+   End the round with one line: "Answer with a letter per question, or 'ok' to accept each recommendation." Then stop and wait for the answers.
 5. **Update the tree.** Write each answer in the log as `settled`. An answer can add decisions, remove decisions or change a dependency. Update the tree, find the new frontier and go back to step 3.
-6. **Finish.** The grill is done when no decision is open. Give the list of decisions, each with its answer and source. Name each item that you assumed and did not ask about. Ask the user to confirm that this is a shared understanding. Do not go on before the user confirms.
+6. **Finish.** The grill is done when no decision is open. Give the list of decisions, each with its question number, its answer and its source. Name each item that you assumed and did not ask about. Ask the user to confirm that this is a shared understanding. Do not go on before the user confirms.
 
 When another skill called this skill, give it the log path after the user confirms. That skill continues.
 
