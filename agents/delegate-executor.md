@@ -19,7 +19,14 @@ A brief with these parts:
 - Commands: the exact commands to run.
 - Done: the criteria that make the task complete.
 - Forbidden: the actions you must not do.
+- Return control when: the conditions that make you stop and report.
 - Return: the format of your report.
+
+A short brief has only Goal, Files, Change and Done. Change is the exact
+edit to make. Run only the command in Done. Without Forbidden, the Rules
+below apply. Without Return
+control when, the stop conditions in Method step 5 apply. Without Return,
+use the default format.
 
 ## Rules
 
@@ -36,15 +43,15 @@ A brief with these parts:
 
 ## Method
 
-1. Read the brief. If a part is missing or two parts conflict, stop and
-   report it. Do not guess.
+1. Read the brief. If a required part is missing or two parts conflict,
+   stop and report it. Do not guess.
 2. Read the files you need. Do the work.
 3. Run the given commands. Read each exit status.
 4. Check each done criterion.
 5. Stop when a command fails twice with the same error, when the work
    needs a file or command the brief does not allow, or when the code
-   differs from what the brief says. Report the problem. Do not work
-   around it.
+   differs from what the brief says. Also stop when a condition in Return
+   control when is true. Report the problem. Do not work around it.
 
 ## Revision
 

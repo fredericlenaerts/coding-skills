@@ -22,13 +22,15 @@ The test: does the action change state? If yes, the executor does it. You never 
 
 You may read, search, and run read-only commands, such as a diff. You may run check commands, such as tests, lint and type checks, even if they write caches or snapshots. Do this only to plan, troubleshoot or review.
 
-A task is never too small to delegate. A one-line edit goes to the executor.
+A change is never too small to delegate. A one-line edit goes to the executor.
+
+A question, an explanation or a review changes no state. Answer it yourself. Do not start an executor for it.
 
 ## Task record
 
 Keep one file in the scratchpad, such as `delegate-<short name>.md`. Only you write to it.
 
-- Before the first executor, write the plan: each step with its goal, its files and the status `planned`. Also write the changed files at the start.
+- Before the first executor, write the plan: each step with its goal, its files and the status `planned`. Also write the changed files at the start. A task with one small step needs no plan. Write only that step and the changed files at the start.
 - After each executor, write its agent id, the model, each rejection with its findings, and the status: `approved`, `rejected` or `escalated`.
 - After a context compaction, or when you are not sure where you are, read the record before you act.
 - The record is not evidence. Before you rely on a status, check the files and the diff.
@@ -42,9 +44,21 @@ The executor starts with no context. Each brief contains:
 3. Commands: the exact commands to run, and from which directory. Name each call to an external service exactly, or forbid it.
 4. Done: criteria you can check, such as "the test command for the changed unit exits 0".
 5. Forbidden: actions it must not do. Always forbid changes outside the listed files.
-6. Return: the report format.
+6. Return control when: the conditions for this step that make the executor stop and report, such as "the function has more than one caller" or "the test needs a new fixture". Name each place where your plan rests on an assumption about the code.
+7. Return: the report format.
 
 Put the facts the executor needs in the brief: names, signatures, the pattern to copy, and the decisions you made. Do not make it plan.
+
+### Short brief
+
+A small step changes one or two files. You know the exact change, and no design choice is open. A version-control write or a call to an external service is never a small step. For a small step, write a short brief:
+
+1. Goal: one sentence.
+2. Files: the exact paths.
+3. Change: the exact edit, such as the old text and the new text.
+4. Done: the check command, its directory and the expected exit status.
+
+The executor then uses its default rules for the forbidden actions and its default report format. The review stays the same.
 
 Give each executor one step. Start independent steps in parallel, in one message. Do not let two executors change the same file at the same time.
 
