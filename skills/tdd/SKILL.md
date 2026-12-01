@@ -42,6 +42,6 @@ If a subagent stops or reports a block, fix the input and retry once. Then do th
 
 1. From the repo root, run the project's lint and type-check commands for each touched package.
 2. Fix every failure of your own change. Name any failure that comes from another branch.
-3. Before you commit, read the project's commit convention and run its message linter, if it has one. A message that passes the linter can still break the convention.
+3. Before you commit, give each draft message to one `coding-skills:commit-preflight` subagent. A message that passes the linter can still break the convention. Use its proposed message, or fix the draft and check it again.
 
 Report: behaviors covered, the cycle record, commands with exit status, gate results, and anything untested.
