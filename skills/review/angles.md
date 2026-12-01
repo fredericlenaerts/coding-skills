@@ -49,7 +49,7 @@ every method that the callers use.
 
 ## Cleanup angles
 
-For these angles, `failure_scenario` names the cost: what is duplicated,
+Use these angles only with `--cleanups`. For these angles, `failure_scenario` names the cost: what is duplicated,
 wasted or harder to maintain.
 
 ### Reuse
