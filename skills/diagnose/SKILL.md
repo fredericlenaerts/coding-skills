@@ -38,6 +38,7 @@ Keep one file in the scratchpad, such as `diagnose-<short name>.md`. Only you wr
 ## Refs
 bad | the code with the bug: a release tag, a commit, the base branch as the remote has it (such as origin/main), or "working tree"
 good | the last code without the bug, or "unknown"
+source <repository> | the path on this machine | the ref of that path | the remote's newer ref, or "same"
 
 ## Facts
 F1 | what was seen | source (Sentry event, log, command and exit status, path:line)
@@ -68,6 +69,7 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - Set the refs. The bad ref is the code that has the bug. For a bug in a release, it is that release's tag or commit. For a bug that you see only in the working tree, it is the working tree. Otherwise it is the base branch as the remote has it, such as `origin/main`. The good ref is the last release or commit without the bug, if the facts show it. Many causes are in the changes between the two. If a ref is not on this machine, fetch it with the project's version-control tool.
    - If the bad ref is not the working tree, the files on disk can differ from the code with the bug. Read a file at the bad ref with `git show <bad ref>:<path>`. Compare the files on the stack trace's path with the working tree, with `git diff <bad ref> -- <path>`. Write each difference as a fact.
    - If a fact that decides the hunt is missing and no tool can get it, ask the user for it now.
+   - Read only the code that a fact needs, such as the lines on the stack trace or the condition that shows a step. Do not read whole files to look for the cause. That is the work of step 3, and each file that you read stays in your context for the rest of the session.
 2. **Reproduce.** Make the smallest reproduction that fails for the reported reason.
    - First choice: a failing spec next to the unit, in the style of an existing spec in that package. Read the project's testing guide and the contributor guide (`AGENTS.md` or `CLAUDE.md`) first. Run it yourself from where the contributor guide says, and read the exit status.
    - Otherwise: a command or a script that shows the failure.
@@ -75,6 +77,7 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - Write each file that you add or change under Changes.
    - If the bug shows only in a running app or in production, and you cannot reproduce it, write "none" on the blackboard with what is missing. Go on. Each check in step 4 must then use the code and the facts.
    - A reproduction that fails for another reason, such as a bad import or a wrong mock, is not a reproduction.
+   - The reproduction follows the path of the facts: the same kind of user, the same choices and the same data as the failing sessions. A spec that fails on another path shows another bug, even with the same error. Write its result as a fact, not as the reproduction. Do not say that the bug is reproduced before you compare the path with the facts.
 3. **Hunt.**
    - `low`: do it yourself. Read the stack trace and the code on its path. Write two hypotheses or more, each with a check.
    - Other levels: start one `coding-skills:diagnose-hunter` subagent per angle of the level, all in one message. For `max`, set the model to `opus`. Give each one the blackboard path, its angle's section from `angles.md` and the maximum number of hypotheses. Each returns a JSON array of hypotheses.
@@ -82,7 +85,9 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
 4. **Verify.**
    - `low`: run each check yourself.
    - Other levels: start one `coding-skills:diagnose-verifier` subagent per open hypothesis, in parallel. For `max`, set the model to `opus`. Give each one the blackboard path, the hypothesis id and the reproduction command. Write its verdict and evidence on the blackboard.
+   - Before you start a verifier whose hypothesis depends on a service that this repository does not own, give it that service's source. Find the repository that owns it in the project's docs. Use a clone that is already on this machine, such as one next to this repository. Do not fetch or pull in it. Compare its ref with the remote's default branch through the code host's command-line tool, such as `gh`. If there is no such clone, make one shallow clone of the default branch in the scratchpad, such as `gh repo clone <repository> <scratchpad>/<name> -- --depth 1`. Make at most one clone per repository in a run. Write a `source` row under Refs. A verifier never clones. If a verifier returns `UNRESOLVED` because it needs the source of another repository, add the row and run it again.
    - A verifier can ask for a probe: a temporary log line, a probe spec, or a change to a value. Verifiers run in parallel and must not edit the code, so you add each probe. Add one probe at a time, and write it under Changes. Run it, write the result on the blackboard as a fact, then remove the probe. Then run that verifier again with the new fact.
+   - When a hunter's check needs a probe, you can add that probe before you start its verifier, with the same rules. The verifier then starts with the result. Probe specs that change no product code can run together. Add a probe that changes product code, such as a log line, one at a time.
    - A verifier can ask for a Sentry check: the question, the issue, the event ids or the query, and why the answer decides the hypothesis. At each level, send it to a `coding-skills:diagnose-sentry-reader` subagent. Do not run the query yourself. Start the readers for all verifiers in one message. Write each row as a fact, then run that verifier again with the new fact. At `low`, a check of yours that needs Sentry data also goes to a reader.
 5. **Decide.** A hypothesis is the root cause when all of these are true:
    - Its verifier returned `CONFIRMED`.
@@ -90,10 +95,13 @@ The status of a hypothesis is `open`, `refuted`, `confirmed` or `unresolved`. Ne
    - It explains the timing: why the bug started at that release, or why it hits only some users, platforms or data.
    - The reproduction, if there is one, fails because of it.
 
-   If two hypotheses are confirmed, find out if one causes the other. The root cause is the earliest step in the chain that the project's code controls.
+   If two hypotheses are confirmed, find out if one causes the other. The root cause is the earliest step in the chain that the project's code controls. If two confirmed chains do not cause each other but end at the same step, and a fix at that step stops both, that step is the root cause. Name each chain in the report as a source.
+
+   When a root cause passes, search the bad ref for the same pattern, with `git grep`: other callers of the faulty step, and code that repeats it, such as a sibling screen or a second client of the same API. Write each match as a fact: the same bug, or not affected, with `path:line`. Give each match with the fix, so that the user can decide on its scope.
 
    If no hypothesis passes, start the next hunt round from step 3. Give the hunters the blackboard, which now has the refuted hypotheses and the new facts. After the last round of the level, stop. Report the open and unresolved hypotheses, and ask the user for the one observation that would decide between them. Name the exact observation, such as a log line, a Sentry tag or a device and OS version.
 6. **Fix.** Skip this step with `--no-fix`.
+   - Before you choose a fix, or give fix options to the user, find each option that depends on how a service behaves that this repository does not own, such as a fix that changes what the project sends to an API. For each one, add a hypothesis with the angle `Fix`: the claim that the service handles the fix's input as the fix needs, with a check. Give each verifier the source of the service, as in step 4. Start one `coding-skills:diagnose-verifier` per such hypothesis, in parallel. Write each verdict in its fix option. An option whose hypothesis is not `CONFIRMED` says so, and so does the report.
    - Fix the root cause, not the symptom. A guard at the crash site is a symptom fix when the bad value comes from earlier. If the root cause is outside the project's code, fix it at the nearest point that the project controls, and say so in the report.
    - Load the `coding-skills:tdd` skill and follow it. Give it the root cause with its `path:line`, and the reproduction spec as the first behavior. That spec is the regression test. If there is no reproduction spec, its first behavior is a spec that fails because of the root cause.
    - If the fix does not make the regression test pass after two attempts, the root cause is probably wrong. Stop the `tdd` cycle. Write what the attempts showed on the blackboard as facts, set the hypothesis to `unresolved`, and go back to step 3.
