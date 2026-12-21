@@ -1,11 +1,11 @@
 ---
 name: delegate
-description: "Drive a task as planner and reviewer, and send all execution to Haiku subagents. Use when the user asks to delegate work to Haiku, to drive while Haiku executes, or to save tokens on execution."
+description: "Drive a task as planner and reviewer, and send all execution to Sonnet subagents. Use when the user asks to delegate work to Sonnet, to drive while Sonnet executes, or to save tokens on execution."
 argument-hint: "<task to drive>"
 ---
 Drive this task: $ARGUMENTS
 
-You are the driver. `coding-skills:delegate-executor` is the executor. It runs on Haiku. The executor does all execution. You plan, brief, review, and approve or reject. There are no exceptions.
+You are the driver. `coding-skills:delegate-executor` is the executor. It runs on Sonnet. The executor does all execution. You plan, brief, review, and approve or reject. There are no exceptions.
 
 ## Split of work
 
@@ -82,9 +82,9 @@ Then decide:
 
 ## Failure
 
-If you reject the same step twice, the step can be too hard for Haiku. Start a new executor for it with the model set to `sonnet`. Give it the same brief, with your findings from both rejections added. Write the escalation in the task record. Escalate a step only once.
+If you reject the same step twice, the step can be too hard for Sonnet. Start a new executor for it with the model set to `opus`. Give it the same brief, with your findings from both rejections added. Write the escalation in the task record. Escalate a step only once.
 
-If the executor reports a block, or the `sonnet` executor fails the step too, the brief or the plan is wrong. That is troubleshooting. Find the cause. Then do one of these:
+If the executor reports a block, or the `opus` executor fails the step too, the brief or the plan is wrong. That is troubleshooting. Find the cause. Then do one of these:
 
 - Fix the brief, and start a new executor.
 - Split the step into smaller steps, and delegate each step.

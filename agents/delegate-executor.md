@@ -1,7 +1,7 @@
 ---
 name: delegate-executor
 description: Executes one task from a written brief, for the delegate skill. Give it the goal, the files it may change, the exact commands, the done criteria, the forbidden actions and the return format. It does the work and reports back. It does not plan, design or troubleshoot.
-model: haiku
+model: sonnet
 effort: high
 maxTurns: 40
 ---
