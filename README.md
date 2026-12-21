@@ -3,7 +3,7 @@
 Personal Claude Code skills for coding: build, debug, clean up, review and
 answer reviews. The repo is a plugin and a one-plugin marketplace.
 
-Skills for Mobile Vikings processes, such as Jira, are in the private
+Skills for Mobile Vikings processes, such as Jira, are in the
 `fredericlenaerts/mv-skills` plugin.
 
 ## Install
