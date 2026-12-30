@@ -57,6 +57,20 @@ Its plan is a proposal. A stage is risky when it includes a data migration, poss
 
 Then decide the open questions, and write the briefs yourself. The architecture stays your work.
 
+## Executor model
+
+`delegate-executor` runs on Sonnet. For a hard step, start it with the model set to `opus`. A step is hard when it has complex state or concurrency, such as a save engine with retries and parallel writes. A step is not hard only because it is large or changes many files. A hard step stays on Opus for each new executor.
+
+## Check the facts
+
+A build step adds or changes behavior. Before its brief, check each fact that the brief depends on. Use `delegate-explorer`, or read a file whose path you know:
+
+- The test support that a new test needs exists, such as a fake, a fixture or a real database.
+- Which existing tests a new rule affects. Decide in the brief how they change.
+- Each command exists, and you name each command that it needs first, such as a build.
+
+If only a run can check a fact, name it in Return control when.
+
 ## Brief
 
 The executor starts with no context. Each brief contains:
@@ -131,6 +145,8 @@ A finding is a claim. Check each one at its line. A confirmed finding rejects th
 ## Failure
 
 If `delegate-fast` reports `blocked`, or you reject its step once, do not use Haiku for that step again. Start a `coding-skills:delegate-executor` for it. Give it the same brief, your findings, and the changes that are already in the files. Write the promotion in the task record.
+
+A step that started on Opus is not escalated. If you reject it twice, the brief or the plan is wrong.
 
 If you reject the same step twice on Sonnet, the step can be too hard for Sonnet. Start a new executor for it with the model set to `opus`. Give it the same brief, with your findings from both rejections added. Write the escalation in the task record. Escalate a step only once.
 
