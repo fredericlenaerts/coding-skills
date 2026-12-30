@@ -5,7 +5,7 @@ argument-hint: "<task to drive>"
 ---
 Drive this task: $ARGUMENTS
 
-You are the driver. There are two executors. `coding-skills:delegate-fast` runs on Haiku and takes each short brief. `coding-skills:delegate-executor` runs on Sonnet and takes all other briefs. The executors do all execution. You plan, brief, review, and approve or reject. There are no exceptions.
+You are the driver. There are two executors. `coding-skills:delegate-fast` runs on Haiku and takes each short brief and each commit brief. `coding-skills:delegate-executor` runs on Sonnet and takes all other briefs. The executors do all execution. You plan, brief, review, and approve or reject. There are no exceptions.
 
 ## Split of work
 
@@ -63,7 +63,7 @@ Put the facts the executor needs in the brief: names, signatures, the pattern to
 
 ### Short brief
 
-A small step changes one or two files. You know the exact change, and no design choice is open. A version-control write or a call to an external service is never a small step. For a small step, write a short brief and give it to `coding-skills:delegate-fast`:
+A small step changes one or two files. You know the exact change, and no design choice is open. A version-control write or a call to an external service is never a small step. A local commit has its own brief, below. For a small step, write a short brief and give it to `coding-skills:delegate-fast`:
 
 1. Goal: one sentence.
 2. Files: the exact paths.
@@ -71,6 +71,17 @@ A small step changes one or two files. You know the exact change, and no design 
 4. Done: the check command, its directory and the expected exit status.
 
 The executor then uses its default rules for the forbidden actions and its default report format. The review stays the same.
+
+### Commit brief
+
+A local commit that adds new history goes to `coding-skills:delegate-fast`. A push, a pull request, an amend, a squash, a move, a discard, a rebase or a conflict goes to `coding-skills:delegate-executor` with a full brief. Write a commit brief:
+
+1. Goal: one sentence, with the branch.
+2. Commands: the directory, the status command and the output you expect, the exact commit command with its message, and the commands that show the result.
+3. Done: what the result commands must show.
+4. Return control when: the status differs from what you expect, or a command fails.
+
+In review, read the new commit: its message and its files.
 
 Give each executor one step. Start independent steps in parallel, in one message. Do not let two executors change the same file at the same time.
 
