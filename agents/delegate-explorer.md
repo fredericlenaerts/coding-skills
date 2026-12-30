@@ -3,7 +3,7 @@ name: delegate-explorer
 description: Read-only codebase discovery for the `delegate` skill. Maps file paths, callers, signatures, and existing patterns before writing an execution brief.
 model: haiku
 effort: medium
-maxTurns: 12
+maxTurns: 25
 tools: Read, Grep, Glob
 disallowedTools: Edit, Write, Bash, Agent, Task, WebSearch, WebFetch, NotebookEdit
 ---
