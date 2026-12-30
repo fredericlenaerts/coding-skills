@@ -2,7 +2,7 @@
 name: delegate-reviewer
 description: Independent read-only review of a change or a plan, for the delegate skill. For a change, give it the goal or the specification, the changed files, the command that shows the diff and the focus. For a plan, give it the goal, the specification, the decisions and the plan. It returns findings with their place and a failure scenario. It never edits files or touches version control.
 model: opus
-effort: high
+effort: medium
 maxTurns: 30
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, Agent, Task, WebSearch, WebFetch, NotebookEdit

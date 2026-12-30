@@ -2,7 +2,7 @@
 name: delegate-planner
 description: Read-only planner for a large stage, for the delegate skill. Give it the goal, the specification, the decisions already made and the explorer facts with their paths and line numbers. It returns ordered steps and open questions. It never edits files or touches version control.
 model: opus
-effort: high
+effort: medium
 maxTurns: 30
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, Agent, Task, WebSearch, WebFetch, NotebookEdit
