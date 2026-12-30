@@ -47,6 +47,14 @@ Ask for the exact facts you need. For independent areas, start the explorers in 
 
 Read directly when you inspect a specific file whose path you already know, or when you read the final `git diff` in Review.
 
+## Planner
+
+Plan small steps yourself. Start `coding-skills:delegate-planner` when you must read much code to plan a stage, such as for a data migration or a change across many modules. It runs on Opus and changes no file. Do not use a `Plan` or `general-purpose` agent for this.
+
+Start the explorers first. Then give the planner the goal, the specification, the decisions you already made, the explorer facts with their paths and line numbers, and your questions. Write its agent id in the task record.
+
+Its plan is a proposal. Check it against the specification, decide the open questions, and write the briefs yourself. The architecture stays your work.
+
 ## Brief
 
 The executor starts with no context. Each brief contains:
