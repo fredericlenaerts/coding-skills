@@ -99,6 +99,14 @@ A rejected `delegate-fast` step goes to Failure. For `delegate-executor`, choose
 - Send the findings to the same executor with `SendMessage` only for a clean, scoped fix, such as a missed edge case or a lint error.
 - Start a new executor with a tighter brief when the executor changed a forbidden file, hit `maxTurns`, or filled its context with repeated failed commands. A new `Agent` call starts with no context. The brief names the changes to keep and the changes to undo.
 
+## Independent review
+
+When the user or the task asks for an independent review, start `coding-skills:delegate-reviewer`. It runs on Opus and changes no file. Do not use a `general-purpose` agent or an executor for a review.
+
+Start it after your own review passes. Use one reviewer for each point where the task asks for a review. Give it the goal or the specification, the changed files, the command that shows the diff, the focus and the check commands it may run. Do not give it your conclusion. Write its agent id in the task record.
+
+A finding is a claim. Check each one at its line. A confirmed finding rejects the step.
+
 ## Failure
 
 If `delegate-fast` reports `blocked`, or you reject its step once, do not use Haiku for that step again. Start a `coding-skills:delegate-executor` for it. Give it the same brief, your findings, and the changes that are already in the files. Write the promotion in the task record.
@@ -120,4 +128,5 @@ When all steps are approved, report:
 - Each step, its executor result, the model, and approved or rejected with the reason. Name each promoted or escalated step.
 - The path of the task record.
 - The commands you ran in review, with their exit status. Name the commands you took from a report.
+- Each independent review: its findings, and which ones you confirmed and fixed.
 - Anything not done or not checked.

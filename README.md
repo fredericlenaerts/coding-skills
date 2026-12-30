@@ -24,7 +24,7 @@ Skills for Mobile Vikings processes, such as Jira, are in the
 | `grill` | Question the user one round at a time, with a recommended answer per question, until no decision is open. |
 | `diagnose` | Find a bug's root cause with competing hypotheses, a verifier per hypothesis, a read-only Sentry reader and a reproduction, then fix it with `tdd`. |
 | `review` | Review a pull request or branch for bugs and CLAUDE.md rules, at five effort levels, with a verifier per finding. `--cleanups` adds the cleanup angles. |
-| `delegate` | Plan and review a task, and send all execution to Sonnet and Haiku subagents. |
+| `delegate` | Plan and review a task, and send all execution to Sonnet and Haiku subagents. An Opus reviewer runs when the task asks for an independent review. |
 
 Each skill starts its own subagents from `agents/`. A plugin agent is named
 `coding-skills:<name>`.
