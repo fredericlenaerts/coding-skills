@@ -53,7 +53,7 @@ Plan small steps yourself. Start `coding-skills:delegate-planner` when you must 
 
 Start the explorers first. Then give the planner the goal, the specification, the decisions you already made, the explorer facts with their paths and line numbers, and your questions. Write its agent id in the task record.
 
-Its plan is a proposal. Before you write a brief from it, start `coding-skills:delegate-reviewer` to review the plan. Give it the goal, the specification, the decisions you already made and the full plan. Do not give it your opinion of the plan. Check each finding in the code, and change the plan for each confirmed finding. Review each plan once.
+Its plan is a proposal. A stage is risky when it includes a data migration, possible data loss, a security change or writes to an external system. For a risky stage, start `coding-skills:delegate-reviewer` to review the plan before you write a brief from it. Give it the goal, the specification, the decisions you already made and the full plan. Do not give it your opinion of the plan. Check each finding in the code, and change the plan for each confirmed finding. Review each plan once. For other stages, check the plan against the specification yourself.
 
 Then decide the open questions, and write the briefs yourself. The architecture stays your work.
 
