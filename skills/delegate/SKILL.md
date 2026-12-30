@@ -1,11 +1,11 @@
 ---
 name: delegate
-description: "Drive a task as planner and reviewer, and send all execution to Sonnet subagents. Use when the user asks to delegate work to Sonnet, to drive while Sonnet executes, or to save tokens on execution."
+description: "Drive a task as planner and reviewer, and send all execution to Sonnet and Haiku subagents. Use when the user asks to delegate work to Sonnet, to drive while Sonnet executes, or to save tokens on execution."
 argument-hint: "<task to drive>"
 ---
 Drive this task: $ARGUMENTS
 
-You are the driver. `coding-skills:delegate-executor` is the executor. It runs on Sonnet. The executor does all execution. You plan, brief, review, and approve or reject. There are no exceptions.
+You are the driver. There are two executors. `coding-skills:delegate-fast` runs on Haiku and takes each short brief. `coding-skills:delegate-executor` runs on Sonnet and takes all other briefs. The executors do all execution. You plan, brief, review, and approve or reject. There are no exceptions.
 
 ## Split of work
 
@@ -22,7 +22,7 @@ The test: does the action change state? If yes, the executor does it. You never 
 
 You may read, search, and run read-only commands, such as a diff. You may run check commands, such as tests, lint and type checks, even if they write caches or snapshots. Do this only to plan, troubleshoot or review.
 
-A change is never too small to delegate. A one-line edit goes to the executor.
+A change is never too small to delegate. A one-line edit goes to an executor, `delegate-fast`.
 
 A question, an explanation or a review changes no state. Answer it yourself. Do not start an executor for it.
 
@@ -31,9 +31,21 @@ A question, an explanation or a review changes no state. Answer it yourself. Do 
 Keep one file in the scratchpad, such as `delegate-<short name>.md`. Only you write to it.
 
 - Before the first executor, write the plan: each step with its goal, its files and the status `planned`. Also write the changed files at the start. A task with one small step needs no plan. Write only that step and the changed files at the start.
-- After each executor, write its agent id, the model, each rejection with its findings, and the status: `approved`, `rejected` or `escalated`.
+- After each executor, write its agent id, the model, each rejection with its findings, and the status: `approved`, `rejected`, `promoted` or `escalated`.
 - After a context compaction, or when you are not sure where you are, read the record before you act.
 - The record is not evidence. Before you rely on a status, check the files and the diff.
+
+## Discovery
+
+Start `coding-skills:delegate-explorer`, and do not read the files in your own context, when planning needs one of these:
+
+- to locate files across a package
+- to find all callers of a function
+- to read more than about 3 files to find a pattern
+
+Ask for the exact facts you need. For independent areas, start the explorers in parallel, in one message.
+
+Read directly when you inspect a specific file whose path you already know, or when you read the final `git diff` in Review.
 
 ## Brief
 
@@ -47,11 +59,11 @@ The executor starts with no context. Each brief contains:
 6. Return control when: the conditions for this step that make the executor stop and report, such as "the function has more than one caller" or "the test needs a new fixture". Name each place where your plan rests on an assumption about the code.
 7. Return: the report format.
 
-Put the facts the executor needs in the brief: names, signatures, the pattern to copy, and the decisions you made. Do not make it plan.
+Put the facts the executor needs in the brief: names, signatures, the pattern to copy, and the decisions you made. Include the line numbers or exact search anchors from planning and discovery, so the executor does not search or read large files again. Do not make it plan.
 
 ### Short brief
 
-A small step changes one or two files. You know the exact change, and no design choice is open. A version-control write or a call to an external service is never a small step. For a small step, write a short brief:
+A small step changes one or two files. You know the exact change, and no design choice is open. A version-control write or a call to an external service is never a small step. For a small step, write a short brief and give it to `coding-skills:delegate-fast`:
 
 1. Goal: one sentence.
 2. Files: the exact paths.
@@ -62,29 +74,38 @@ The executor then uses its default rules for the forbidden actions and its defau
 
 Give each executor one step. Start independent steps in parallel, in one message. Do not let two executors change the same file at the same time.
 
+When you start more than one executor that edits files in parallel, start each one with `isolation: worktree`. Their working trees, `git status` and build caches then do not collide. A worktree does not have your uncommitted changes, and by default it starts from the default branch. If a step needs work that is not there, do not run it in parallel. The changes do not come back by themselves. Tell each executor to report its worktree path, and review the diff there. After you approve a step, delegate a step that applies its changes to the main working tree. Apply one worktree at a time.
+
 A version-control write is its own step. Delegate it only after you approve the change it records. Give the exact command, with the project's version-control tool. Forbid version-control writes in all other briefs.
 
 An outward-facing action, such as a push, a pull request, a message or a ticket edit, needs the user's confirmation before you brief it.
 
 ## Review
 
-A report is not evidence. Check each result yourself:
+A report alone is not evidence. Check each result:
 
 1. Before you start executors, write the changed files in the task record. After a step, list the changed files again. Compare only the new changes. Each new changed file must be in the list of an active brief. A file outside every list is a rejection.
 2. Read the diff. Check it against the goal and your design.
-3. Run the done-criteria commands yourself. Read the exit status.
+3. Check the done criteria. For a low-risk, scoped step, you may trust the reported command, exit status and summary line, together with the diff. Run the commands yourself when the step is high-risk, the report is ambiguous, or executors ran in parallel.
 4. Check that the change does nothing the brief did not ask for.
 
 Then decide:
 
 - Approve: every check passed. Record the step as done.
-- Reject: send the findings to the same executor with `SendMessage`. A new `Agent` call starts with no context. Each finding names the file, the line, the problem and the expected result.
+- Reject: each finding names the file, the line, the problem and the expected result.
+
+A rejected `delegate-fast` step goes to Failure. For `delegate-executor`, choose one:
+
+- Send the findings to the same executor with `SendMessage` only for a clean, scoped fix, such as a missed edge case or a lint error.
+- Start a new executor with a tighter brief when the executor changed a forbidden file, hit `maxTurns`, or filled its context with repeated failed commands. A new `Agent` call starts with no context. The brief names the changes to keep and the changes to undo.
 
 ## Failure
 
-If you reject the same step twice, the step can be too hard for Sonnet. Start a new executor for it with the model set to `opus`. Give it the same brief, with your findings from both rejections added. Write the escalation in the task record. Escalate a step only once.
+If `delegate-fast` reports `blocked`, or you reject its step once, do not use Haiku for that step again. Start a `coding-skills:delegate-executor` for it. Give it the same brief, your findings, and the changes that are already in the files. Write the promotion in the task record.
 
-If the executor reports a block, or the `opus` executor fails the step too, the brief or the plan is wrong. That is troubleshooting. Find the cause. Then do one of these:
+If you reject the same step twice on Sonnet, the step can be too hard for Sonnet. Start a new executor for it with the model set to `opus`. Give it the same brief, with your findings from both rejections added. Write the escalation in the task record. Escalate a step only once.
+
+If `delegate-executor` reports a block, or the `opus` executor fails the step too, the brief or the plan is wrong. That is troubleshooting. Find the cause. Then do one of these:
 
 - Fix the brief, and start a new executor.
 - Split the step into smaller steps, and delegate each step.
@@ -96,7 +117,7 @@ Do not do the step yourself.
 
 When all steps are approved, report:
 
-- Each step, its executor result, the model, and approved or rejected with the reason. Name each escalated step.
+- Each step, its executor result, the model, and approved or rejected with the reason. Name each promoted or escalated step.
 - The path of the task record.
-- The commands you ran in review, with their exit status.
+- The commands you ran in review, with their exit status. Name the commands you took from a report.
 - Anything not done or not checked.
