@@ -43,7 +43,7 @@ Start `coding-skills:delegate-explorer`, and do not read the files in your own c
 - to find all callers of a function
 - to read more than about 3 files to find a pattern
 
-Ask for the exact facts you need. For independent areas, start the explorers in parallel, in one message.
+Ask for the exact facts you need. Give each explorer one area and at most about 3 questions. A whole screen or feature is more than one area. Split it, and start the explorers in parallel, in one message. A new explorer starts with a small context, so more small explorers cost less than one large explorer.
 
 Read directly when you inspect a specific file whose path you already know, or when you read the final `git diff` in Review.
 
